@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NXTGEN Tech Solutions | Next-Gen Websites for South African Businesses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f0ff;
+            --neon-purple: #b400ff;
+            --electric-blue: #0066ff;
+            --dark-bg: #0a0a0f;
+            --dark-card: #13131a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b8;
+            --glow-intensity: 0 0 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background Grid */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        /* Glowing Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--neon-blue);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--neon-purple);
+            top: 60%;
+            right: 10%;
+            animation-delay: 7s;
+        }
+
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: var(--electric-blue);
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 30px 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--glow-intensity) var(--neon-blue);
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from { filter: drop-shadow(0 0 10px var(--neon-blue)); }
+            to { filter: drop-shadow(0 0 20px var(--neon-purple)); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffffff, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 5s linear infinite;
+            background-size: 200% auto;
+        }
+
+        @keyframes textShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-blue), var(--electric-blue));
+            color: white;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--neon-purple);
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 20px rgba(180, 0, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-purple);
+            color: white;
+            box-shadow: 0 0 40px rgba(180, 0, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, var(--text-primary), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Value Proposition */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background: var(--dark-card);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(180, 0, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 20px 60px rgba(0, 240, 255, 0.3);
+        }
+
+        .value-card:hover::before {
+            opacity: 1;
+        }
+
+        .value-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .value-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+            position: relative;
+        }
+
+        .value-card p {
+            color: var(--text-secondary);
+            font-weight: 300;
+            position: relative;
+        }
+
+        /* Who We Work With */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .industry-card {
+            background: var(--dark-card);
+            padding: 35px 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(180, 0, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .industry-card:hover {
+            border-color: var(--neon-purple);
+            box-shadow: 0 10px 40px rgba(180, 0, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .industry-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .industry-card h4 {
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        .industries-tagline {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 20px;
+            color: var(--neon-blue);
+            font-weight: 500;
+        }
+
+        /* What You Get */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .benefit-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--neon-purple);
+            line-height: 1;
+            opacity: 0.3;
+            min-width: 60px;
+        }
+
+        .benefit-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .benefit-content p {
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* Why Choose NXTGEN */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, var(--dark-card), rgba(0, 102, 255, 0.05));
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .reason-card:hover {
+            border-color: var(--electric-blue);
+            box-shadow: 0 15px 50px rgba(0, 102, 255, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .reason-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+        }
+
+        .reason-card p {
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* Showcase Section */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .showcase-item {
+            background: var(--dark-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .showcase-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 70px rgba(0, 240, 255, 0.4);
+            border-color: var(--neon-blue);
+        }
+
+        .showcase-mockup {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--neon-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .showcase-mockup::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 240, 255, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        .showcase-label {
+            padding: 20px;
+            font-size: 16px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .process-step:nth-child(2) .step-number {
+            animation-delay: 0.5s;
+        }
+
+        .process-step:nth-child(3) .step-number {
+            animation-delay: 1s;
+        }
+
+        .process-step:nth-child(4) .step-number {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(0, 240, 255, 0.5); }
+            50% { box-shadow: 0 0 60px rgba(180, 0, 255, 0.8); }
+        }
+
+        .process-step h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(180, 0, 255, 0.1));
+            border-radius: 30px;
+            padding: 80px 40px;
+            text-align: center;
+            border: 2px solid rgba(0, 240, 255, 0.2);
+            margin: 80px 0;
+        }
+
+        .final-cta h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 22px;
+            color: var(--text-primary);
+        }
+
+        .contact-icon {
+            font-size: 32px;
+            color: var(--neon-blue);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .footer-tagline {
+            color: var(--neon-blue);
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .value-grid,
+            .industries-grid,
+            .benefits-grid,
+            .reasons-grid,
+            .showcase-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .orb {
+                opacity: 0.15;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="grid-background"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">NXTGEN</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Next-Gen Websites for<br>South African Businesses</h1>
+                <p>We design high-performance websites that help service businesses get more customers and look professional online.</p>
+                <div class="cta-group">
+                    <a href="tel:YOUR-PHONE-NUMBER" class="btn btn-primary">Get Your Website</a>
+                    <a href="tel:YOUR-PHONE-NUMBER" class="btn btn-secondary">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">Why Choose NXTGEN</h2>
+            <div class="value-grid">
+                <div class="value-card reveal">
+                    <span class="value-icon">🎯</span>
+                    <h3>Built for Service Businesses</h3>
+                    <p>Tailored specifically for plumbers, electricians, contractors, and local service providers.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="value-icon">⚡</span>
+                    <h3>Lightning Fast</h3>
+                    <p>Mobile-optimized websites that load instantly and keep customers engaged.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="value-icon">💰</span>
+                    <h3>Convert Visitors to Customers</h3>
+                    <p>Designed with conversion in mind—every element works to grow your business.</p>
+                </div>
+                <div class="value-card reveal">
+                    <span class="value-icon">✨</span>
+                    <h3>Professional & Modern</h3>
+                    <p>Stand out with sleek, contemporary designs that build trust instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Work With -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">Who We Work With</h2>
+            <div class="industries-grid">
+                <div class="industry-card reveal">
+                    <span class="industry-icon">🔧</span>
+                    <h4>Plumbers</h4>
+                </div>
+                <div class="industry-card reveal">
+                    <span class="industry-icon">⚡</span>
+                    <h4>Electricians</h4>
+                </div>
+                <div class="industry-card reveal">
+                    <span class="industry-icon">☀️</span>
+                    <h4>Solar Companies</h4>
+                </div>
+                <div class="industry-card reveal">
+                    <span class="industry-icon">🧹</span>
+                    <h4>Cleaning Services</h4>
+                </div>
+                <div class="industry-card reveal">
+                    <span class="industry-icon">🏗️</span>
+                    <h4>Contractors</h4>
+                </div>
+                <div class="industry-card reveal">
+                    <span class="industry-icon">🛠️</span>
+                    <h4>Local Services</h4>
+                </div>
+            </div>
+            <p class="industries-tagline reveal">If you provide a service, we can build your online presence.</p>
+        </div>
+    </section>
+
+    <!-- What You Get Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">What You Get</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">01</div>
+                    <div class="benefit-content">
+                        <h3>Custom-Designed Website</h3>
+                        <p>No generic templates—every site is built specifically for your business and brand.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">02</div>
+                    <div class="benefit-content">
+                        <h3>Fast & Mobile-Friendly</h3>
+                        <p>Lightning-fast loading speeds optimized for all devices, especially mobile.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">03</div>
+                    <div class="benefit-content">
+                        <h3>SEO-Ready Structure</h3>
+                        <p>Built with search engines in mind to help customers find you online.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">04</div>
+                    <div class="benefit-content">
+                        <h3>Hosting & Maintenance Included</h3>
+                        <p>We handle all the technical stuff—you focus on running your business.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal">
+                    <div class="benefit-number">05</div>
+                    <div class="benefit-content">
+                        <h3>Professional Branding</h3>
+                        <p>Make a powerful first impression with a polished, trustworthy online presence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose NXTGEN Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">Why Choose NXTGEN</h2>
+            <div class="reasons-grid">
+                <div class="reason-card reveal">
+                    <h3>🎨 Premium Designs</h3>
+                    <p>Modern, cutting-edge websites that make your business stand out from the competition.</p>
+                </div>
+                <div class="reason-card reveal">
+                    <h3>🇿🇦 Built for South Africa</h3>
+                    <p>We understand local businesses and what South African customers expect.</p>
+                </div>
+                <div class="reason-card reveal">
+                    <h3>💳 Affordable Monthly Model</h3>
+                    <p>Flexible payment options that work for your budget—no massive upfront costs.</p>
+                </div>
+                <div class="reason-card reveal">
+                    <h3>⏱️ Fast Turnaround</h3>
+                    <p>Get your professional website live quickly and start attracting customers sooner.</p>
+                </div>
+                <div class="reason-card reveal">
+                    <h3>🤝 Done-For-You Service</h3>
+                    <p>No tech stress. We handle everything from design to launch and beyond.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Showcase Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">Professional Results</h2>
+            <div class="showcase-grid">
+                <div class="showcase-item reveal">
+                    <div class="showcase-mockup">
+                        <span>💼 PROFESSIONAL</span>
+                    </div>
+                    <div class="showcase-label">Clean, modern layouts that build trust</div>
+                </div>
+                <div class="showcase-item reveal">
+                    <div class="showcase-mockup">
+                        <span>📱 RESPONSIVE</span>
+                    </div>
+                    <div class="showcase-label">Perfect on desktop, tablet, and mobile</div>
+                </div>
+                <div class="showcase-item reveal">
+                    <div class="showcase-mockup">
+                        <span>🚀 FAST</span>
+                    </div>
+                    <div class="showcase-label">Optimized for speed and performance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title reveal">Simple Process</h2>
+            <div class="process-steps">
+                <div class="process-step reveal">
+                    <div class="step-number">1</div>
+                    <h3>We Build Your Website</h3>
+                    <p>Our team creates a custom website tailored to your business and goals.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">2</div>
+                    <h3>You Review & Approve</h3>
+                    <p>Preview your new site and request any changes you'd like to see.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">3</div>
+                    <h3>We Launch It Live</h3>
+                    <p>We handle all the technical setup and get your site online.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">4</div>
+                    <h3>Start Getting Customers</h3>
+                    <p>Watch your professional website attract and convert more customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section>
+        <div class="container">
+            <div class="final-cta reveal">
+                <h2>Ready to Upgrade Your Business?</h2>
+                <div class="cta-group">
+                    <a href="tel:YOUR-PHONE-NUMBER" class="btn btn-primary">Call Now</a>
+                    <a href="tel:YOUR-PHONE-NUMBER" class="btn btn-secondary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info">
+        <div class="container">
+            <h2 class="section-title reveal">Get In Touch</h2>
+            <div class="contact-details">
+                <div class="contact-item reveal">
+                    <span class="contact-icon">📍</span>
+                    <span>Serving All of South Africa</span>
+                </div>
+                <div class="contact-item reveal">
+                    <span class="contact-icon">📞</span>
+                    <span>Phone: [Insert Your Number]</span>
+                </div>
+                <div class="contact-item reveal">
+                    <span class="contact-icon">💬</span>
+                    <span>WhatsApp Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 NXTGEN Tech Solutions. All rights reserved.</p>
+            <p class="footer-tagline">Built by NXTGEN — the future of business websites in South Africa.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Smooth Scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
